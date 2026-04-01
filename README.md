@@ -33,6 +33,19 @@ pdflatex what_else.tex
 pdflatex -jobname=what_else_bw "\def\bwmode{}\input{what_else}"
 ```
 
+## Contributing
+
+Contributions are welcome. Most things can be submitted as either an issue or a PR — whichever you're comfortable with. You don't need to know LaTeX to suggest a change.
+
+**Questions and themes**
+Good questions are open-ended, genuinely double-sided (the interpretation matters as much as the answer), and short enough to fit in a leaf node. If you're proposing a new theme, explain why it doesn't fit under an existing one.
+
+**Design and layout changes**
+If submitting a PR, include a rendered PDF so reviewers can see the result without building locally.
+
+**Translations**
+Submit as a PR. Name the file with a language code (e.g. `what_else_es.tex`) and note any questions you adapted rather than translated directly.
+
 ## License
 
 Copyright 2026 Eryk Zagorski, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

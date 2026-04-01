@@ -7,6 +7,24 @@
 \usepackage{xcolor}
 \usepackage{microtype}
 
+% ── Color mode ────────────────────────────────────────────────────────────────
+% Default: full color.  For B&W: pdflatex "\def\bwmode{}\input{what_else}" what_else_bw.pdf
+\ifdefined\bwmode
+  \colorlet{Ccore}  {black!80}
+  \colorlet{Cone}   {black!28}   % who are you
+  \colorlet{Ctwo}   {black!42}   % where are you
+  \colorlet{Cthree} {black!56}   % what do you think about
+  \colorlet{Cfour}  {black!18}   % what drives you
+  \colorlet{Cfive}  {black!36}   % your story
+\else
+  \colorlet{Ccore}  {black!82}
+  \colorlet{Cone}   {blue!38}
+  \colorlet{Ctwo}   {teal!42}
+  \colorlet{Cthree} {orange!48}
+  \colorlet{Cfour}  {violet!38}
+  \colorlet{Cfive}  {red!35}
+\fi
+
 \pagestyle{empty}
 
 \begin{document}
@@ -51,7 +69,7 @@
 ]
 
 \node[
-  concept color=black!82,
+  concept color=Ccore,
   text=white,
   minimum size=2.4cm,
   text width=2.4cm,
@@ -60,7 +78,7 @@
   [counterclockwise from=90]
   %
   % Branch at 90° — 2 children, start at 72° so they span 72°–108°
-  child[concept color=blue!38] {
+  child[concept color=Cone] {
     node {Who\\are you?}
     [counterclockwise from=72]
     child { node {Who do you\\want to be?} }
@@ -68,7 +86,7 @@
   }
   %
   % Branch at 162° — 2 children, start at 144° so they span 144°–180°
-  child[concept color=teal!42] {
+  child[concept color=Ctwo] {
     node {Where\\are you?}
     [counterclockwise from=144]
     child { node {In life?} }
@@ -76,8 +94,7 @@
   }
   %
   % Branch at 234° — 3 children, start at 198° so they span 198°–270°
-  % "Who do you think about?" moved to purple branch → only 3 children here
-  child[concept color=orange!48] {
+  child[concept color=Cthree] {
     node {What do you\\think about?}
     [counterclockwise from=198]
     child { node {In the car?} }
@@ -86,7 +103,7 @@
   }
   %
   % Branch at 306° — 3 children, start at 270° so they span 270°–342°
-  child[concept color=violet!38] {
+  child[concept color=Cfour] {
     node {What\\drives you?}
     [counterclockwise from=270]
     child { node {What do you\\want?} }
@@ -95,7 +112,7 @@
   }
   %
   % Branch at 18° — 3 children, start at 342° so they span 342°–54°
-  child[concept color=red!35] {
+  child[concept color=Cfive] {
     node {Your\\story}
     [counterclockwise from=342]
     child { node {What's your\\deal?} }

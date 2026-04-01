@@ -26,7 +26,11 @@ Each question can also be asked in reverse. *"What do you **not** think about?"*
 Requires a TeX Live installation with the `tikz` and `mathpazo` packages (standard in TeX Live 2020+).
 
 ```bash
-pdflatex what_else_tree.tex
+# Color (default)
+pdflatex what_else.tex
+
+# Printer-friendly black and white
+pdflatex -jobname=what_else_bw "\def\bwmode{}\input{what_else}"
 ```
 
 ## License

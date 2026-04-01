@@ -1,0 +1,123 @@
+\documentclass[letterpaper]{article}
+\usepackage[top=0.75in, bottom=0.6in, left=0.75in, right=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}       % Palatino, warm humanist serif
+\usepackage{tikz}
+\usetikzlibrary{mindmap}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{empty}
+
+\begin{document}
+
+% ── Header ───────────────────────────────────────────────────────────────────
+\vspace*{0.4cm}
+\begin{center}
+  {\fontsize{40}{46}\selectfont\bfseries What else?}\\[0.45em]
+  {\large\itshape Questions for starting a deeper conversation}\\[0.5em]
+  {\color{gray!60}\rule{0.55\textwidth}{0.5pt}}
+\end{center}
+
+\vspace{0.2cm}
+
+% ── Mind map ─────────────────────────────────────────────────────────────────
+% Each of 5 branches owns a 72° sector.  Per-branch [counterclockwise from=N]
+% pins children to stay inside their sector so nothing crosses into a neighbour.
+%   Branch centres (CCW from 90°): 90° 162° 234° 306° 18°
+%   2-child branches centred → start = centre − 18°
+%   3-child branches centred → start = centre − 36°
+\begin{center}
+\begin{tikzpicture}[
+  mindmap,
+  every node/.style={concept, minimum size=1.9cm, text width=1.9cm,
+                     align=center, text=black},
+  concept color=gray!18,
+  grow cyclic,
+  level 1/.append style={
+    level distance=4.5cm,
+    sibling angle=72,
+    minimum size=2.1cm,
+    text width=2.1cm,
+    font=\small\bfseries
+  },
+  level 2/.append style={
+    level distance=3.2cm,
+    sibling angle=36,
+    minimum size=1.9cm,
+    text width=2.0cm,
+    font=\scriptsize
+  }
+]
+
+\node[
+  concept color=black!82,
+  text=white,
+  minimum size=2.4cm,
+  text width=2.4cm,
+  font=\normalsize\bfseries
+] {What\\else?}
+  [counterclockwise from=90]
+  %
+  % Branch at 90° — 2 children, start at 72° so they span 72°–108°
+  child[concept color=blue!38] {
+    node {Who\\are you?}
+    [counterclockwise from=72]
+    child { node {Who do you\\want to be?} }
+    child { node {How are you\\changing?} }
+  }
+  %
+  % Branch at 162° — 2 children, start at 144° so they span 144°–180°
+  child[concept color=teal!42] {
+    node {Where\\are you?}
+    [counterclockwise from=144]
+    child { node {In life?} }
+    child { node {On your\\journey?} }
+  }
+  %
+  % Branch at 234° — 3 children, start at 198° so they span 198°–270°
+  % "Who do you think about?" moved to purple branch → only 3 children here
+  child[concept color=orange!48] {
+    node {What do you\\think about?}
+    [counterclockwise from=198]
+    child { node {In the car?} }
+    child { node {In the\\shower?} }
+    child { node {Your roman\\empire?} }
+  }
+  %
+  % Branch at 306° — 3 children, start at 270° so they span 270°–342°
+  child[concept color=violet!38] {
+    node {What\\drives you?}
+    [counterclockwise from=270]
+    child { node {What do you\\want?} }
+    child { node {What's been\\working for you?} }
+    child { node {Who do you\\think about?} }
+  }
+  %
+  % Branch at 18° — 3 children, start at 342° so they span 342°–54°
+  child[concept color=red!35] {
+    node {Your\\story}
+    [counterclockwise from=342]
+    child { node {What's your\\deal?} }
+    child { node {When do\\you win?} }
+    child { node {How do\\you fail?} }
+  };
+
+\end{tikzpicture}
+\end{center}
+
+\vfill
+
+% ── Footer ───────────────────────────────────────────────────────────────────
+\begin{center}
+  \small\itshape
+  Tip: every question can also be asked in reverse --
+  ``What do you \textbf{not} think about?''
+\end{center}
+
+\vspace{0.35cm}
+{\color{gray!70}\hrule}
+\vspace{0.25cm}
+{\footnotesize\textcopyright~2026 Eryk Zagorski\hfill CC BY-SA 4.0}
+
+\end{document}

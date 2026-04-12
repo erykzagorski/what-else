@@ -23,14 +23,22 @@ Each question can also be asked in reverse. *"What do you **not** think about?"*
 
 ## Building
 
-Requires a TeX Live installation with the `tikz` and `mathpazo` packages (standard in TeX Live 2020+).
+Requires pdflatex with the following packages: `geometry`, `psnfss` (mathpazo), `pgf` (tikz/mindmap), `xcolor`, `microtype`, `palatino`, `fpl`, `cm-super`.
 
 ```bash
-# Color (default)
-pdflatex what_else.tex
+make
+```
 
-# Printer-friendly black and white
-pdflatex -jobname=what_else_bw "\def\bwmode{}\input{what_else}"
+This produces `what_else.pdf` (color) and `what_else_bw.pdf` (printer-friendly B&W). To clean up auxiliary files:
+
+```bash
+make clean
+```
+
+If `pdflatex` is not on your `PATH`, pass it explicitly:
+
+```bash
+make LATEX=/path/to/pdflatex
 ```
 
 ## Contributing

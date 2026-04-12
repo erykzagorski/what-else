@@ -16,6 +16,7 @@
   \colorlet{Cthree} {black!56}   % what do you think about
   \colorlet{Cfour}  {black!18}   % what drives you
   \colorlet{Cfive}  {black!36}   % your story
+  \colorlet{Csix}   {black!48}   % how do you live
 \else
   \colorlet{Ccore}  {black!82}
   \colorlet{Cone}   {blue!38}
@@ -23,6 +24,7 @@
   \colorlet{Cthree} {orange!48}
   \colorlet{Cfour}  {violet!38}
   \colorlet{Cfive}  {red!35}
+  \colorlet{Csix}   {green!48!gray!30}   % how do you live
 \fi
 
 \pagestyle{empty}
@@ -40,11 +42,12 @@
 \vspace{0.2cm}
 
 % ── Mind map ─────────────────────────────────────────────────────────────────
-% Each of 5 branches owns a 72° sector.  Per-branch [counterclockwise from=N]
+% Each of 6 branches owns a 60° sector.  Per-branch [counterclockwise from=N]
 % pins children to stay inside their sector so nothing crosses into a neighbour.
-%   Branch centres (CCW from 90°): 90° 162° 234° 306° 18°
-%   2-child branches centred → start = centre − 18°
-%   3-child branches centred → start = centre − 36°
+%   Branch centres (CCW from 90°): 90° 150° 210° 270° 330° 30°
+%   1-child branches          → start = centre
+%   2-child branches centred  → start = centre − 18°
+%   3-child branches centred  → start = centre − 36°
 \begin{center}
 \begin{tikzpicture}[
   mindmap,
@@ -54,7 +57,7 @@
   grow cyclic,
   level 1/.append style={
     level distance=4.5cm,
-    sibling angle=72,
+    sibling angle=60,
     minimum size=2.1cm,
     text width=2.1cm,
     font=\small\bfseries
@@ -85,39 +88,47 @@
     child { node {How are you\\changing?} }
   }
   %
-  % Branch at 162° — 2 children, start at 144° so they span 144°–180°
+  % Branch at 150° — 2 children, start at 132° so they span 132°–168°
   child[concept color=Ctwo] {
     node {Where\\are you?}
-    [counterclockwise from=144]
+    [counterclockwise from=132]
     child { node {In life?} }
     child { node {On your\\journey?} }
   }
   %
-  % Branch at 234° — 3 children, start at 198° so they span 198°–270°
+  % Branch at 210° — 3 children, start at 174° so they span 174°–246°
   child[concept color=Cthree] {
     node {What do you\\think about?}
-    [counterclockwise from=198]
+    [counterclockwise from=174]
     child { node {In the car?} }
     child { node {In the\\shower?} }
     child { node {Your Roman\\Empire?} }
   }
   %
-  % Branch at 306° — 3 children, start at 270° so they span 270°–342°
+  % Branch at 270° — 3 children, start at 234° so they span 234°–306°
   child[concept color=Cfour] {
     node {What\\drives you?}
-    [counterclockwise from=270]
+    [counterclockwise from=234]
     child { node {What do you\\want?} }
     child { node {What's been\\working for you?} }
     child { node {Who do you\\think about?} }
   }
   %
-  % Branch at 18° — 3 children, start at 342° so they span 342°–54°
+  % Branch at 330° — 3 children, start at 294° so they span 294°–366°
   child[concept color=Cfive] {
     node {Your\\story}
-    [counterclockwise from=342]
+    [counterclockwise from=294]
     child { node {What's your\\deal?} }
     child { node {When do\\you win?} }
     child { node {How do\\you fail?} }
+  }
+  %
+  % Branch at 30° — 2 children, start at 12° so they span 12°–48°
+  child[concept color=Csix] {
+    node {How do\\you live?}
+    [counterclockwise from=12]
+    child { node {What are\\your rituals?} }
+    child { node {Where is\\your stuff?} }
   };
 
 \end{tikzpicture}
